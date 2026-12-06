@@ -23,45 +23,38 @@ https://github.com/user-attachments/assets/3d2d0769-f280-46a9-afdd-c4c6d9838f6c
 - Drag and drop files to open them; hold Ctrl while dropping to open them in a new window
 - Command-line options for window placement, geometry, fonts, and the Neovim executable
 
-## Install with Scoop
+## Install
+
+Ndx needs Windows 10/11 x64 and [Neovim](https://neovim.io/) (`nvim.exe`, preferably a recent release).
+
+With [Scoop](https://scoop.sh/), which also installs Neovim:
 
 ```powershell
 scoop bucket add yldm https://github.com/yldm-ai/scoop-bucket
 scoop install yldm/ndx
 ```
 
-The bucket tracks published releases including prereleases and installs Neovim automatically. Existing Ndx and Neovim configurations are retained. Close Ndx before updating:
+The bucket tracks published releases including prereleases. Existing Ndx and Neovim configurations are retained. Close Ndx before updating:
 
 ```powershell
 scoop update
 scoop update ndx
 ```
 
-## Requirements
+Without Scoop, download the portable ZIP from [Releases](https://github.com/yldm-ai/Ndx/releases), extract it anywhere and run `Ndx.exe`. Neovim has to be on `PATH`, or point Ndx at it with `--neovim-bin=<path>` or `neovim_bin` in the configuration file.
 
-- Windows
-- Neovim (`nvim.exe`), preferably a recent release
-- To build: Visual Studio with the C++ workload, CMake, Ninja, and a recent Windows SDK
-
-## Build
-
-From PowerShell:
+## Quick start
 
 ```powershell
-git clone https://github.com/yldm-ai/Ndx.git
-cd Ndx
-.\scripts\build.ps1                    # Release -> build\release\Ndx.exe
-.\scripts\build.ps1 -Config Debug      # Debug -> build\debug\Ndx.exe
-.\scripts\build.ps1 -Clean -Run        # Clean build, then launch
+Ndx.exe                          # empty buffer
+Ndx.exe notes.md src\main.cpp    # open files
+Ndx.exe --maximize notes.md      # options below; other arguments are passed to nvim
 ```
 
-The script enters the MSVC x64 developer environment when needed. You can also configure and build with CMake and Ninja directly:
-
-```powershell
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-```
-
+- Ndx starts `nvim --embed` and draws its UI; your usual `init.lua` / `init.vim`, plugins and keymaps keep working.
+- Drag files onto the window to open them; hold Ctrl while dropping to open them in a new Ndx window.
+- Ctrl+mouse wheel zooms the font.
+- Typing with an IME (Chinese, Japanese, Korean…) works through TSF, with the composition shown inline and the candidate window following the cursor.
 ## Usage and configuration
 
 Ndx starts Neovim as its editing backend. It sets `g:ndx = 1`, which you can use to customize your Neovim configuration when running inside Ndx.
@@ -177,10 +170,38 @@ Set `g:ndx_cursor_trail_in_insert_mode` to `false` to keep only a plain smooth c
 Set `g:ndx_neon_text` to `true` or `false` to toggle the text glow while Ndx is running. It is off by default. Like the glow in GriddyCode, each piece of text gets a soft aura in its own color, added to the background in linear light. The text itself stays sharp and keeps its colors.
 `g:ndx_neon_radius` is the blur radius of the aura in pixels (default `7.0`); small values smear the glyphs, large ones pool into blobs of color. `g:ndx_neon_intensity` controls brightness (default `0.2`, with `0` removing the glow). Both can be changed while Ndx is running; out-of-range values are clamped.
 
+## Build from source
+
+Requirements: Visual Studio with the C++ workload, CMake, Ninja and a recent Windows SDK. From PowerShell:
+
+```powershell
+git clone https://github.com/yldm-ai/Ndx.git
+cd Ndx
+.\scripts\build.ps1                    # Release -> build\release\Ndx.exe
+.\scripts\build.ps1 -Config Debug      # Debug -> build\debug\Ndx.exe
+.\scripts\build.ps1 -Clean -Run        # Clean build, then launch
+```
+
+The script enters the MSVC x64 developer environment when needed. You can also configure and build with CMake and Ninja directly:
+
+```powershell
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+## Acknowledgements
+
+Ndx exists thanks to these projects and their authors:
+
+- [Nvy](https://github.com/RMichelsen/Nvy) by Rasmus Ishøy Michelsen and contributors (MIT): the Neovim client Ndx is forked from. Its copyright and license are kept in [LICENSE.Nvy-MIT.txt](LICENSE.Nvy-MIT.txt).
+- [Neovim](https://neovim.io/) (Apache-2.0 / Vim license): the editor Ndx embeds. The Neovim logo in `resources/third_party/nvim.ico` was designed by Jason Long and is licensed under CC BY 3.0.
+- [MPack](https://github.com/ludocode/mpack) by Nicholas Fraser (MIT): MessagePack encoding for the Neovim RPC, vendored in `src/third_party/mpack/` with its [license](src/third_party/mpack/LICENSE.txt).
+- [Neovide](https://github.com/neovide/neovide) (MIT): the cursor animation, cursor particle effects, smooth scrolling and frame pacing are modeled after Neovide, and the `ndx_` settings reuse its option names. Ndx reimplements them in C++; no Neovide code is included.
+- GriddyCode: the inspiration for the neon text glow.
+
 ## License and project history
 
-Ndx retains the original project's MIT license and copyright notice; see [LICENSE](LICENSE). The upstream project that this codebase builds on is [Nvy by Rasmus Ishøy Michelsen](https://github.com/RMichelsen/Nvy).
-
+Ndx is free software, released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only). It contains code from Nvy, which is licensed under the MIT License; that code remains available under the MIT terms, and its copyright and permission notice is reproduced in [LICENSE.Nvy-MIT.txt](LICENSE.Nvy-MIT.txt) and must be kept in all copies. Releases up to and including v0.2.0 were published under the MIT License.
 Ndx-specific development began at commit [`3ffe894`](https://github.com/yldm-ai/Ndx/commit/3ffe894e7e3c91cd408b3d265a89ff4ec93b337b), **“Replace IMM32 IME handling with TSF”**, whose parent is [`367190e`](https://github.com/yldm-ai/Ndx/commit/367190ed748c189ee9f1d50c28569a6daa12b369). The project was renamed to Ndx in the following commit, [`7f5a7d6`](https://github.com/yldm-ai/Ndx/commit/7f5a7d611b5c872e216bb1dd74e53b35971c393a), **“Rename to Ndx, support guifont font lists, fix startup with file arguments.”**
 
 Original project reference: [RMichelsen/Nvy](https://github.com/RMichelsen/Nvy).

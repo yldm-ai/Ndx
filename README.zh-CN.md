@@ -25,45 +25,38 @@ Ndx 是基于早期 Nvy 代码发展而来的个人项目。本文末尾记录�
 - 拖放文件即可打开；按住 Ctrl 拖放可在新窗口打开
 - 支持设置窗口位置、网格大小、字体和 Neovim 可执行文件的命令行参数
 
-## 通过 Scoop 安装
+## 安装
+
+Ndx 需要 Windows 10/11 x64 和 [Neovim](https://neovim.io/)（`nvim.exe`，建议使用较新的版本）。
+
+通过 [Scoop](https://scoop.sh/) 安装（会同时安装 Neovim）：
 
 ```powershell
 scoop bucket add yldm https://github.com/yldm-ai/scoop-bucket
 scoop install yldm/ndx
 ```
 
-桶会跟踪公开发布的版本（包括预发布版），并自动安装 Neovim。现有 Ndx 与 Neovim 配置继续保留。更新前退出 Ndx：
+桶会跟踪公开发布的版本（包括预发布版）。现有 Ndx 与 Neovim 配置继续保留。更新前退出 Ndx：
 
 ```powershell
 scoop update
 scoop update ndx
 ```
 
-## 环境要求
+不使用 Scoop 时，从 [Releases](https://github.com/yldm-ai/Ndx/releases) 下载便携版 ZIP，解压到任意目录后运行 `Ndx.exe`。Neovim 需要在 `PATH` 中，或通过 `--neovim-bin=<路径>`、配置文件中的 `neovim_bin` 指定。
 
-- Windows
-- Neovim（`nvim.exe`），建议使用较新的版本
-- 构建环境：安装了 C++ 工作负载的 Visual Studio、CMake、Ninja 和较新的 Windows SDK
-
-## 构建
-
-在 PowerShell 中运行：
+## 快速上手
 
 ```powershell
-git clone https://github.com/yldm-ai/Ndx.git
-cd Ndx
-.\scripts\build.ps1                    # Release -> build\release\Ndx.exe
-.\scripts\build.ps1 -Config Debug      # Debug -> build\debug\Ndx.exe
-.\scripts\build.ps1 -Clean -Run        # 清理后重新构建并启动
+Ndx.exe                          # 打开空缓冲区
+Ndx.exe notes.md src\main.cpp    # 打开文件
+Ndx.exe --maximize notes.md      # 参数见下文；其余参数原样传给 nvim
 ```
 
-如果当前尚未进入 MSVC x64 开发环境，脚本会自动设置。也可以直接使用 CMake 和 Ninja：
-
-```powershell
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-```
-
+- Ndx 以 `nvim --embed` 启动 Neovim 并绘制界面，原有的 `init.lua` / `init.vim`、插件和快捷键照常可用。
+- 把文件拖到窗口上即可打开；按住 Ctrl 拖放会在新的 Ndx 窗口中打开。
+- Ctrl+鼠标滚轮缩放字体。
+- 通过 TSF 使用中文、日文等输入法，组合文本在行内显示，候选窗口跟随光标。
 ## 使用与配置
 
 Ndx 会启动 Neovim 作为编辑后端，并设置全局变量 `g:ndx = 1`。你可以在 Neovim 配置中用它判断当前是否运行在 Ndx 里，并应用专属设置。
@@ -179,10 +172,38 @@ Ndx 支持光标移动动画、光标粒子特效、平滑闪烁和平滑滚动�
 设置 `g:ndx_neon_text` 为 `true` 或 `false` 可在运行时开关文字霓虹光晕，默认关闭。效果参照 GriddyCode 的光晕：每段文字背后都有一圈与自身颜色相同的柔和光晕，按线性光叠加到背景上；文字本身保持清晰，颜色不变。
 `g:ndx_neon_radius` 是光晕的模糊半径，默认 `7.0` 像素，值太小会让字形发糊，太大会在文字周围形成一团团颜色；`g:ndx_neon_intensity` 控制亮度，默认 `0.2`，设为 `0` 时没有光晕。两项都能在运行时调整，超出范围的值会被限制在允许范围内。
 
+## 从源码构建
+
+需要安装了 C++ 工作负载的 Visual Studio、CMake、Ninja 和较新的 Windows SDK。在 PowerShell 中运行：
+
+```powershell
+git clone https://github.com/yldm-ai/Ndx.git
+cd Ndx
+.\scripts\build.ps1                    # Release -> build\release\Ndx.exe
+.\scripts\build.ps1 -Config Debug      # Debug -> build\debug\Ndx.exe
+.\scripts\build.ps1 -Clean -Run        # 清理后重新构建并启动
+```
+
+如果当前尚未进入 MSVC x64 开发环境，脚本会自动设置。也可以直接使用 CMake 和 Ninja：
+
+```powershell
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+## 致谢
+
+Ndx 建立在以下项目及其作者的劳动成果之上：
+
+- [Nvy](https://github.com/RMichelsen/Nvy)，Rasmus Ishøy Michelsen 及贡献者（MIT）：Ndx 的原项目。其版权与许可声明保存在 [LICENSE.Nvy-MIT.txt](LICENSE.Nvy-MIT.txt)。
+- [Neovim](https://neovim.io/)（Apache-2.0 / Vim 许可证）：Ndx 内嵌的编辑器。`resources/third_party/nvim.ico` 中的 Neovim 标志由 Jason Long 设计，采用 CC BY 3.0 许可。
+- [MPack](https://github.com/ludocode/mpack)，Nicholas Fraser（MIT）：用于 Neovim RPC 的 MessagePack 编解码，随源码位于 `src/third_party/mpack/`，附带[许可证](src/third_party/mpack/LICENSE.txt)。
+- [Neovide](https://github.com/neovide/neovide)（MIT）：光标动画、光标粒子特效、平滑滚动和帧节奏参照 Neovide 设计，`ndx_` 设置沿用其选项名称。Ndx 用 C++ 重新实现，不包含 Neovide 代码。
+- GriddyCode：文字霓虹光晕效果的灵感来源。
+
 ## 许可证与项目来源
 
-Ndx 保留原项目的 MIT 许可证和版权声明，详见 [LICENSE](LICENSE)。本项目基于 [Rasmus Ishøy Michelsen 的 Nvy](https://github.com/RMichelsen/Nvy) 代码发展而来。
-
+Ndx 是自由软件，以 [GNU 通用公共许可证第 3 版](LICENSE)（GPL-3.0-only）发布。其中包含来自 Nvy 的 MIT 许可代码，这部分代码仍可按 MIT 条款使用，其版权与许可声明保存在 [LICENSE.Nvy-MIT.txt](LICENSE.Nvy-MIT.txt)，所有副本都须保留。v0.2.0 及更早的发布版本以 MIT 许可证发布。
 Ndx 的定制开发始于提交 [`3ffe894`](https://github.com/yldm-ai/Ndx/commit/3ffe894e7e3c91cd408b3d265a89ff4ec93b337b)，提交说明为 **“Replace IMM32 IME handling with TSF”**，其父提交是 [`367190e`](https://github.com/yldm-ai/Ndx/commit/367190ed748c189ee9f1d50c28569a6daa12b369)。随后在提交 [`7f5a7d6`](https://github.com/yldm-ai/Ndx/commit/7f5a7d611b5c872e216bb1dd74e53b35971c393a) 中正式改名为 Ndx，提交说明为 **“Rename to Ndx, support guifont font lists, fix startup with file arguments.”**
 
 原项目引用：[RMichelsen/Nvy](https://github.com/RMichelsen/Nvy)。
