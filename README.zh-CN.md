@@ -25,6 +25,20 @@ Ndx 是基于早期 Nvy 代码发展而来的个人项目。本文末尾记录�
 - 拖放文件即可打开；按住 Ctrl 拖放可在新窗口打开
 - 支持设置窗口位置、网格大小、字体和 Neovim 可执行文件的命令行参数
 
+## 通过 Scoop 安装
+
+```powershell
+scoop bucket add yldm https://github.com/yldm-ai/scoop-bucket
+scoop install yldm/ndx
+```
+
+桶会跟踪公开发布的版本（包括预发布版），并自动安装 Neovim。现有 Ndx 与 Neovim 配置继续保留。更新前退出 Ndx：
+
+```powershell
+scoop update
+scoop update ndx
+```
+
 ## 环境要求
 
 - Windows
@@ -36,7 +50,7 @@ Ndx 是基于早期 Nvy 代码发展而来的个人项目。本文末尾记录�
 在 PowerShell 中运行：
 
 ```powershell
-git clone https://github.com/fanlusky/Ndx.git
+git clone https://github.com/yldm-ai/Ndx.git
 cd Ndx
 .\scripts\build.ps1                    # Release -> build\release\Ndx.exe
 .\scripts\build.ps1 -Config Debug      # Debug -> build\debug\Ndx.exe
@@ -169,6 +183,6 @@ Ndx 支持光标移动动画、光标粒子特效、平滑闪烁和平滑滚动�
 
 Ndx 保留原项目的 MIT 许可证和版权声明，详见 [LICENSE](LICENSE)。本项目基于 [Rasmus Ishøy Michelsen 的 Nvy](https://github.com/RMichelsen/Nvy) 代码发展而来。
 
-Ndx 的定制开发始于提交 [`3ffe894`](https://github.com/fanlusky/Ndx/commit/3ffe894e7e3c91cd408b3d265a89ff4ec93b337b)，提交说明为 **“Replace IMM32 IME handling with TSF”**，其父提交是 [`367190e`](https://github.com/fanlusky/Ndx/commit/367190ed748c189ee9f1d50c28569a6daa12b369)。随后在提交 [`7f5a7d6`](https://github.com/fanlusky/Ndx/commit/7f5a7d611b5c872e216bb1dd74e53b35971c393a) 中正式改名为 Ndx，提交说明为 **“Rename to Ndx, support guifont font lists, fix startup with file arguments.”**
+Ndx 的定制开发始于提交 [`3ffe894`](https://github.com/yldm-ai/Ndx/commit/3ffe894e7e3c91cd408b3d265a89ff4ec93b337b)，提交说明为 **“Replace IMM32 IME handling with TSF”**，其父提交是 [`367190e`](https://github.com/yldm-ai/Ndx/commit/367190ed748c189ee9f1d50c28569a6daa12b369)。随后在提交 [`7f5a7d6`](https://github.com/yldm-ai/Ndx/commit/7f5a7d611b5c872e216bb1dd74e53b35971c393a) 中正式改名为 Ndx，提交说明为 **“Rename to Ndx, support guifont font lists, fix startup with file arguments.”**
 
 原项目引用：[RMichelsen/Nvy](https://github.com/RMichelsen/Nvy)。

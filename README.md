@@ -23,6 +23,20 @@ https://github.com/user-attachments/assets/3d2d0769-f280-46a9-afdd-c4c6d9838f6c
 - Drag and drop files to open them; hold Ctrl while dropping to open them in a new window
 - Command-line options for window placement, geometry, fonts, and the Neovim executable
 
+## Install with Scoop
+
+```powershell
+scoop bucket add yldm https://github.com/yldm-ai/scoop-bucket
+scoop install yldm/ndx
+```
+
+The bucket tracks published releases including prereleases and installs Neovim automatically. Existing Ndx and Neovim configurations are retained. Close Ndx before updating:
+
+```powershell
+scoop update
+scoop update ndx
+```
+
 ## Requirements
 
 - Windows
@@ -34,7 +48,7 @@ https://github.com/user-attachments/assets/3d2d0769-f280-46a9-afdd-c4c6d9838f6c
 From PowerShell:
 
 ```powershell
-git clone https://github.com/fanlusky/Ndx.git
+git clone https://github.com/yldm-ai/Ndx.git
 cd Ndx
 .\scripts\build.ps1                    # Release -> build\release\Ndx.exe
 .\scripts\build.ps1 -Config Debug      # Debug -> build\debug\Ndx.exe
@@ -167,6 +181,6 @@ Set `g:ndx_neon_text` to `true` or `false` to toggle the text glow while Ndx is 
 
 Ndx retains the original project's MIT license and copyright notice; see [LICENSE](LICENSE). The upstream project that this codebase builds on is [Nvy by Rasmus Ishøy Michelsen](https://github.com/RMichelsen/Nvy).
 
-Ndx-specific development began at commit [`3ffe894`](https://github.com/fanlusky/Ndx/commit/3ffe894e7e3c91cd408b3d265a89ff4ec93b337b), **“Replace IMM32 IME handling with TSF”**, whose parent is [`367190e`](https://github.com/fanlusky/Ndx/commit/367190ed748c189ee9f1d50c28569a6daa12b369). The project was renamed to Ndx in the following commit, [`7f5a7d6`](https://github.com/fanlusky/Ndx/commit/7f5a7d611b5c872e216bb1dd74e53b35971c393a), **“Rename to Ndx, support guifont font lists, fix startup with file arguments.”**
+Ndx-specific development began at commit [`3ffe894`](https://github.com/yldm-ai/Ndx/commit/3ffe894e7e3c91cd408b3d265a89ff4ec93b337b), **“Replace IMM32 IME handling with TSF”**, whose parent is [`367190e`](https://github.com/yldm-ai/Ndx/commit/367190ed748c189ee9f1d50c28569a6daa12b369). The project was renamed to Ndx in the following commit, [`7f5a7d6`](https://github.com/yldm-ai/Ndx/commit/7f5a7d611b5c872e216bb1dd74e53b35971c393a), **“Rename to Ndx, support guifont font lists, fix startup with file arguments.”**
 
 Original project reference: [RMichelsen/Nvy](https://github.com/RMichelsen/Nvy).
